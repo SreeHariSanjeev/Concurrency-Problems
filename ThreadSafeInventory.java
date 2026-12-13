@@ -20,6 +20,7 @@ class ThreadSafeInventory {
         {
             lock.unlock();
         }
+        //Lock only required code
         onPurchased.run();
         return true;
     }
@@ -39,6 +40,7 @@ class ThreadSafeInventory {
         try{
             return stock;
         } finally{
+            //Finally to release resources / locks
             rlock.unlock();
         }
         
